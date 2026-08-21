@@ -2,8 +2,17 @@
     --bg-color-base: #0c0c1088;
     --bg-color-elements: #0a0a1055;
     --bg-color-hover: #0a0a1077;
+    --light-accent: #ffffff18;
+    --light-accent-medium: #ffffff70;
+    --light-accent-opaque: #ffffff;
 }
 
+/* Text gen background */ #app,
+/* Image gen background */ .image-gen-page {
+    background-image: url(https://github.com/Orthestral/nai-glassy-theme/blob/main/media/glassybg.png?raw=true);
+    background-size: cover;
+    background-position: center;
+}
 
 /* All elements except for */ *:not(
 /* Activated lorebook keys in editor */ .conversation .ProseMirror .link
@@ -17,15 +26,12 @@
     border: none !important;
 }
 
-/* Background */ #app {
-    background-image: url(https://github.com/Orthestral/nai-glassy-theme/blob/main/media/glassybg.png?raw=true);
-    background-size: cover;
-    background-position: center;
+/* Base layer for inner padding */ #app {
     padding: 0 5px;
 }
 
 /* Chromium scrollbar */ ::-webkit-scrollbar-thumb {
-    background-color: #ffffff2a !important
+    background-color: var(--light-accent-medium) !important;
 }
 
 /* Menubar container */ #app > div:first-child > div:nth-child(2) > div:nth-child(2):not(.conversation),
@@ -47,12 +53,17 @@
     left: -5px;
 }
 
-
 /* Left sidebar */ .menubar,
 /* Right sidebar */ .infobar,
-/* Conversation/story panel */ .conversation {
+/* Conversation/story panel */ .conversation,
+/* Image gen background blur */ .image-gen-body {
     background-color: var(--bg-color-base) !important;
     backdrop-filter: blur(20px);
+}
+
+/* Image gen settings */ .image-gen-main > div:first-child > div:first-child > div,
+/* Image gen history */ .image-gen-main > div:first-child > div:last-child > div {
+    background-color: var(--bg-color-base) !important;
 }
 
 /* Story searchbar */ .tts-controls > div:nth-last-child(2),
@@ -72,7 +83,14 @@
     }
     /* Various modals background */ .modal > div {
         background: transparent !important;
-        background-color: #00000000 !important;
+        background-color: transparent !important;
+    }
+    /* Reset Webkit scrollbar styling for Firefox 153+ */ ::-webkit-scrollbar {
+        width: initial;
+        height: initial;
+    }
+    /* Image gen sidebar overflow */ .image-gen-panel > div:nth-child(3) > div {
+        padding-right: 12px !important; /* Re-introduce right padding to image gen sidebar as Firefox does not support webkit scrollbar styling */
     }
     @media DISABLED {
         /* Story searchbar */ .tts-controls > div:nth-last-child(2),
@@ -93,7 +111,7 @@
     }
     /* Various modals background */ .modal > div {
         background: transparent !important;
-        background-color: #00000000 !important;
+        background-color: transparent !important;
     }
     @media DISABLED {
         /* Story searchbar */ .tts-controls > div:nth-last-child(2),
@@ -116,9 +134,9 @@
 /* Infobar add phrase bias */ .infobar > div:last-child > div:last-child > div:nth-child(2) > div:first-child > div:first-child > div:nth-child(2) > div:last-child > div:first-child > div:last-child > div:first-child > button,
 /* Infobar Memory token count */ .memory-card > div:last-child > div > button,
 /* Infobar Author's note token count */ .an-card > div:last-child > div > button,
-/* Image generator AI settings and "Generate" buttons */ .image-gen-main > div:first-child > div:first-child > div:last-child button,
+/* Image gen "Generate" button */ .image-gen-generate-button,
 /* Image gen mobile "Generate" button */ .image-gen-main > div:first-child > div:nth-child(2) > div:last-child > div:last-child > div button,
-/* Image gen edit/inpaint save button */ .image-gen-canvas > div:nth-child(2) > div:first-child > div:last-child > button:nth-child(2),
+/* Image gen edit/inpaint save button */ .image-gen-canvas > div:nth-child(3) > div:first-child > div:last-child > button:nth-child(2),
 /* Image gen import buttons */ .line-background-overlay > div:nth-child(2) > div:last-child > button,
 /* Image gen director tools transform button */ .image-gen-tools > div:nth-child(3) > div:nth-child(3) > div > div:last-child > div:nth-child(3) > button,
 /* Image gen mobile director tools transform button */ .image-gen-tools > div:nth-child(3) > div:nth-child(4) > div:last-child > div > div > div:nth-child(2) > button,
@@ -141,10 +159,14 @@
 /* Script permissions save button */ .modal-large > div:first-child > div:nth-child(2) > div:nth-child(2) > div:first-child > div:nth-child(3) > div:first-child > div:first-child > div:first-child > div:nth-child(2) > button,
 /* Infobar export "To File" button */ .infobar-export > div > button:first-child,
 /* Story scenario fill placeholders/start button */ .modal > div:first-child > div:first-child > div:last-child > div:last-child > button:last-child,
-/* Modal close button */ .modal-close
+/* Modal close button */ .modal-close,
+/* Image gen inactive character prompt */ .character-prompt-input > button,
+/* Image gen AI settings buttons */ .image-gen-ai-settings button,
+/* Image gen resolution buttons */ .image-gen-resolution button,
+/* Image gen count buttons */ .image-gen-image-count button,
+/* Image gen prompt header buttons */ .image-gen-prompt-main > div:first-child button
 ),
 /* Certain nav buttons */ .submenu-item,
-.ProseMirror-focused,
 .lorebook-inserted-text,
 /* Infobar phrase biases */ .infobar > div:last-child > div:last-child > div:nth-child(2) > div:first-child > div:first-child > div:nth-child(2) > div:last-child > div:first-child > div:nth-child(3),
 /* Infobar Xialong biases */ .infobar > div:last-child > div:last-child > div:nth-child(2) > div > div > div:nth-child(3) > div:last-child > div > div:last-child,
@@ -170,7 +192,9 @@
 /* Custombot response area */ .script-comment-box,
 /* System prompt textarea container 1 */ .modal-large > div > div:nth-child(2) > div:nth-child(4),
 /* System prompt textarea container 2 */ .modal-large > div > div:nth-child(2) > div:nth-child(9),
-/* Infobar genre/tags */ .infobar > div:last-child > div:last-child > div:first-child > div > div > div:nth-child(5) > div:nth-child(3) > div > div > div:last-child > div {
+/* Infobar genre/tags */ .infobar > div:last-child > div:last-child > div:first-child > div > div > div:nth-child(5) > div:nth-child(3) > div > div > div:last-child > div:first-child,
+/* Image gen history images backdrop */ #historyContainer > div:first-child > div > div,
+/* Image gen canvas resolution display */ .image-gen-viewer-bar-bottom > div:last-child > div:first-child > div > div > div:first-child {
     background-color: var(--bg-color-elements);
     border-radius: 5px;
 }
@@ -187,16 +211,21 @@
     background: var(--bg-color-elements) !important;
 }
 
+/* Image gen action bar prices */ .display-grid-top > div:first-child > div:nth-child(3) > div:first-child > div:first-child > div > button > div:nth-child(2) {
+    background-color: var(--light-accent);
+    border-radius: 5px;
+}
+
 /* Hypebot container */ .comment-container div {
-    background-color: #00000000;
+    background-color: transparent;
 }
 
 /* Modals */ .modal {
-    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--light-accent) !important;
 }
 
 /* Story and controls */ .conversation-main {
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid var(--light-accent) !important;
     border-radius: 5px;
 }
 
@@ -218,13 +247,37 @@
 }
 
 /* Menubar header */ .menubar > div:first-child,
-/* Select bg */ .select > div:nth-child(3),
+/* All select backgrounds except for */ .select > div:nth-child(3),
 /* Certain nav buttons */ .submenu-item,
 /* Hypebot response area */ .comment-box,
 /* Custombot response area */ .script-comment-box,
-/* Infobar lorebook search */ input[placeholder="Search for an entry"] {
+/* Infobar lorebook search */ input[placeholder="Search for an entry"],
+/* Image gen history header */ .image-gen-main > div:first-child > div:last-child > div > div:nth-child(2),
+/* Image gen settings header */ .image-gen-main > div:first-child > div:first-child > div > div:nth-child(2),
+/* Image gen prompt header 1 */ .image-gen-prompt-main > div:first-child,
+/* Image gen prompt header 2 */ .image-gen-prompt-main > div:nth-child(3),
+/* Image gen prompt textarea 1 */ .image-gen-prompt-main > div:nth-child(2) > div:first-child > div,
+/* Image gen prompt info 1 */ .image-gen-prompt-main > div:nth-child(2) > div:last-child,
+/* Image gen prompt textarea 2 */ .prompt-input-box-undesired-content > div:first-child > div,
+/* Image gen prompt info 2 */ .prompt-input-box-undesired-content > div:last-child,
+/* Image gen character prompts header */ .image-gen-character-prompts-header,
+/* Image gen character prompt entry header */ .character-prompt-input > div:first-child,
+/* Image gen character prompt entry prompt selection */ .character-prompt-input > div:last-child > div:first-child,
+/* Image gen character prompt entry textarea */ [class*="prompt-input-box-character-prompts"] > div:first-child > div,
+/* Image gen character prompt entry tokenizer */ [class*="prompt-input-box-character-prompts"] > div:last-child,
+/* Image gen import */ .image-gen-input-image > div,
+/* Image gen vibe transfer header */ .image-gen-vibe-transfer > div:nth-child(3),
+/* Image gen vibe transfer header */ .image-gen-vibe-transfer > div:nth-child(4) > div:first-child,
+/* Image gen vibe transfer images */ .image-gen-vibe-transfer > div:nth-child(4) > div:last-child > div,
+/* Image gen precise reference header */ .image-gen-character-references > div:nth-child(2),
+/* Image gen precise reference main */ .image-gen-character-references > div:nth-child(3) > div,
+/* Image gen resolution display */ .image-gen-resolution > div:first-child > div:last-child > div:first-child,
+/* Image gen ai settings */ .image-gen-ai-settings,
+/* Image gen inactive character prompt */ .character-prompt-input > button,
+/* Image gen anlas credit */ .image-gen-nav-row > div:nth-child(2) > div > div {
     background-color: var(--bg-color-elements) !important;
-    outline: none !important 
+    outline: none !important; 
+    border: none !important;
 }
 
 /* Certain nav buttons (hovered) */ .submenu-item {
@@ -236,9 +289,9 @@
 /* Infobar add phrase bias */ .infobar > div:last-child > div:last-child > div:nth-child(2) > div:first-child > div:first-child > div:nth-child(2) > div:last-child > div:first-child > div:last-child > div:first-child > button,
 /* Infobar Memory token count */ .memory-card > div:last-child > div > button,
 /* Infobar Author's note token count */ .an-card > div:last-child > div > button,
-/* Image generator AI settings and "Generate" buttons */ .image-gen-main > div:first-child > div:first-child > div:last-child button,
+/* Image gen "Generate" button */ .image-gen-generate-button,
 /* Image gen mobile "Generate" button */ .image-gen-main > div:first-child > div:nth-child(2) > div:last-child > div:last-child > div button,
-/* Image gen edit/inpaint save button */ .image-gen-canvas > div:nth-child(2) > div:first-child > div:last-child > button:nth-child(2),
+/* Image gen edit/inpaint save button */ .image-gen-canvas > div:nth-child(3) > div:first-child > div:last-child > button:nth-child(2),
 /* Image gen import buttons */ .line-background-overlay > div:nth-child(2) > div:last-child > button,
 /* Image gen director tools transform button */ .image-gen-tools > div:nth-child(3) > div:nth-child(3) > div > div:last-child > div:nth-child(3) > button,
 /* Image gen mobile director tools transform button */ .image-gen-tools > div:nth-child(3) > div:nth-child(4) > div:last-child > div > div > div:nth-child(2) > button,
@@ -261,7 +314,12 @@
 /* Script permissions save button */ .modal-large > div:first-child > div:nth-child(2) > div:nth-child(2) > div:first-child > div:nth-child(3) > div:first-child > div:first-child > div:first-child > div:nth-child(2) > button,
 /* Infobar export "To File" button */ .infobar-export > div > button:first-child,
 /* Story scenario fill placeholders/start button */ .modal > div:first-child > div:first-child > div:last-child > div:last-child > button:last-child,
-/* Modal close button */ .modal-close
+/* Modal close button */ .modal-close,
+/* Image gen inactive character prompt */ .character-prompt-input > button,
+/* Image gen AI settings buttons */ .image-gen-ai-settings button,
+/* Image gen resolution buttons */ .image-gen-resolution button,
+/* Image gen count buttons */ .image-gen-image-count button,
+/* Image gen prompt header buttons */ .image-gen-prompt-main > div:first-child button
 ):hover,
 /* Certain nav buttons */ .submenu-item,
 /* Sidebar categories (hovered) */ .story-list > div:not(.sidebar-story-card):hover {
@@ -332,13 +390,21 @@
 /* Menubar nav account info bottom border */ .menubar > div:nth-child(2) > div:nth-child(2),
 /* Infobar genre/tags buttons */ .infobar > div:last-child > div:last-child > div:first-child > div > div > div:nth-child(5) > div:nth-child(3) > div > div > div:last-child > div button,
 /* Infobar script nav 1 */ .infobar > div:last-child > div:last-child > div:nth-child(4) > div > div > div:nth-last-child(2),
-/* Infobar script nav 2 */ .infobar > div:last-child > div:last-child > div:nth-child(4) > div > div > div:nth-last-child(3) {
+/* Infobar script nav 2 */ .infobar > div:last-child > div:last-child > div:nth-child(4) > div > div > div:nth-last-child(3),
+/* Image gen top action bar */ .display-grid-top > div:first-child > div:nth-child(3) > div:first-child > div:first-child,
+/* Image gen bottom left action bar */ .display-grid-bottom > div > div > div:last-child > div:first-child > div > div,
+/* Image gen bottom right action bars */ .display-grid-bottom > div > div > div:last-child > div:last-child > div > div > div,
+/* Image gen character prompts parsing selection */ .image-gen-character-prompts-header > div:last-child > div,
+/* Image gen aspect ratio selection */ .image-gen-resolution > div:last-child > div:last-child,
+/* Image gen count selection */ .image-gen-image-count > div:last-child,
+/* Image gen ai settings header */ .image-gen-ai-settings > div > div:first-child {
     background: transparent !important;
-    background-color: #00000000 !important;
+    background-color: transparent !important;
 }
 
-/* Custombot avatar bg */ .script-comment-avatar {
-    background-color: #00000000 !important;
+/* Custombot avatar bg */ .script-comment-avatar,
+/* Image gen precise reference image backdrop */ .image-gen-character-references > div:nth-child(3) > div > div > div:first-child > div:first-child {
+    background-color: transparent !important;
 }
 
 /* Hypebot arrow */ .comment-arrow::after,
@@ -374,7 +440,8 @@
 }
 
 /* Settings nav buttons */ .settings-sidebar > div > button,
-/* Ephemeral context entries */ .modal-compact > div:first-child > div:nth-child(3) > div:first-child > div:nth-child(6) > div {
+/* Ephemeral context entries */ .modal-compact > div:first-child > div:nth-child(3) > div:first-child > div:nth-child(6) > div,
+/* Image gen action bar */ .display-grid-top > div:first-child > div:nth-child(3) > div:first-child > div:first-child > div {
     margin: 2px;
 }
 
@@ -396,7 +463,35 @@
 }
 
 /* Shelf icons stroke */ .svg-color-textMain-20.svg-stroke {
-    stroke: #ffffff22;
+    stroke: var(--light-accent);
+}
+
+/* Image gen resolution buttons */ .image-gen-resolution button,
+/* Image gen count buttons */ .image-gen-image-count button {
+    opacity: 0.66;
+    filter: contrast(120%);
+}
+
+/* Image gen background lines container */ .image-gen-canvas > div:first-child > svg > g {
+    opacity: 0.15;
+}
+
+/* Image gen background lines */ .image-gen-canvas > div:first-child > svg > g > * {
+    stroke: var(--light-accent-opaque);
+}
+
+/* Image gen background lines (filled) */ .image-gen-canvas > div:first-child > svg > g > [fill*="var"] {
+    fill: var(--light-accent-opaque);
+}
+
+/* Image gen background shapes container */ .image-gen-canvas > div:first-child > svg > use {
+    color: var(--light-accent-opaque) !important;
+    opacity: 0.15;
+}
+
+/* Image gen background comets */ #nai-comet path,
+/* Image gen background spokes */ #nai-spoke path {
+    fill: currentColor;
 }
 
 /* Writer's toolbox paragraph buttons */ button[data-popper-placement="left-start"] {
