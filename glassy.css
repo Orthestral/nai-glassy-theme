@@ -164,7 +164,9 @@
 /* Image gen AI settings buttons */ .image-gen-ai-settings button,
 /* Image gen resolution buttons */ .image-gen-resolution button,
 /* Image gen count buttons */ .image-gen-image-count button,
-/* Image gen prompt header buttons */ .image-gen-prompt-main > div:first-child button
+/* Image gen prompt header buttons */ .image-gen-prompt-main > div:first-child button,
+/* Image gen V5 char positions exit button */ .display-grid-bottom > div > button,
+/* Image gen V5 char positions select buttons */ .display-grid-top > div > button
 ),
 /* Certain nav buttons */ .submenu-item,
 .lorebook-inserted-text,
@@ -319,7 +321,9 @@
 /* Image gen AI settings buttons */ .image-gen-ai-settings button,
 /* Image gen resolution buttons */ .image-gen-resolution button,
 /* Image gen count buttons */ .image-gen-image-count button,
-/* Image gen prompt header buttons */ .image-gen-prompt-main > div:first-child button
+/* Image gen prompt header buttons */ .image-gen-prompt-main > div:first-child button,
+/* Image gen V5 char positions exit button */ .display-grid-bottom > div > button,
+/* Image gen V5 char positions select buttons */ .display-grid-top > div > button
 ):hover,
 /* Certain nav buttons */ .submenu-item,
 /* Sidebar categories (hovered) */ .story-list > div:not(.sidebar-story-card):hover {
@@ -370,7 +374,7 @@
 /* Editor hints */ .comment-tip > div,
 /* Editor controls containers */ .conversation-controls-container > div:nth-child(2) > div:first-child,
 /* Editor controls container container */ .conversation-input-container > div:first-child,
-/* Editor mobile secondary controls container */ .conversation-controls-content.conversation-input-container > div:nth-child(3),
+/* Editor mobile secaondary controls container */ .conversation-controls-content.conversation-input-container > div:nth-child(3),
 .conversation > div:nth-child(3) > div:last-child,
 /* Whole Dashboard BG */ .conversation > div:last-child,
 /* Dashboard */ .conversation > div:last-child > div:last-child,
@@ -386,7 +390,7 @@
 /* Story settings tags background */ .story-metadata-modal > div:last-child > div,
 /* Ephemeral context entries */ .modal-compact > div:first-child > div:nth-child(3) > div:first-child > div:nth-child(6) > div,
 /* Infobar nav container */ .infobar > div:nth-child(2) > div:first-child,
-/* Script selection */ .conversation-controls-container > div:nth-last-child(2),
+/* Script selection */ .conversation-controls-container > div,
 /* Menubar nav account info bottom border */ .menubar > div:nth-child(2) > div:nth-child(2),
 /* Infobar genre/tags buttons */ .infobar > div:last-child > div:last-child > div:first-child > div > div > div:nth-child(5) > div:nth-child(3) > div > div > div:last-child > div button,
 /* Infobar script nav 1 */ .infobar > div:last-child > div:last-child > div:nth-child(4) > div > div > div:nth-last-child(2),
