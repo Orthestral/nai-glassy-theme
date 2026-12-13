@@ -3,6 +3,7 @@ A NovelAI theme that makes heavy use of soft colors, rounded edges, transparency
 
 It uses no non-static classes, so it shouldn't break easily.
 
-![image](https://github.com/Orthestral/nai-glassy-theme/blob/main/media/preview.png)
+![image](https://github.com/Orthestral/nai-glassy-theme/blob/main/media/preview-tokyonight.png)
+![image](https://github.com/Orthestral/nai-glassy-theme/blob/main/media/preview-kanagawa.png)
 
-Background image credit: Alena Aenami
+Background images credit: Alena Aenami, huashixiatao
